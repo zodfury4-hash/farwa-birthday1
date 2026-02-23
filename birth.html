@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Farwa Darling!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fbcfe8;
+            --deep-pink: #db2777;
+            --glow: rgba(219, 39, 119, 0.4);
+        }
+
+        body {
+            background: #020617; 
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 1;
+            animation: pulse 4s infinite alternate;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* INCREASED CAKE SIZE HERE */
+        .cake-box {
+            font-size: 180px; /* Made the cake (and its candle) much larger */
+            display: inline-block;
+            filter: drop-shadow(0 0 25px var(--deep-pink));
+            transform: translateY(-100vh);
+            animation: cakeDrop 1.2s cubic-bezier(0.25, 1.1, 0.5, 1.3) forwards;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* FLAME REMAINS ORIGINAL SIZE BUT REPOSITIONED */
+        .flame {
+            position: absolute;
+            top: 15px; /* Adjusted to sit on the larger cake candle */
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px; /* Restored to original size as requested */
+            animation: flicker 0.6s infinite alternate;
+            filter: drop-shadow(0 0 10px orange);
+        }
+
+        @keyframes flicker {
+            from { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            to { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        .text-wrap {
+            margin-top: -10px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards 1s;
+        }
+
+        h1 {
+            color: white;
+            font-size: 4.5rem;
+            margin: 5px 0;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 15px var(--deep-pink);
+        }
+
+        .sub-heading {
+            color: var(--soft-pink);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .lovely-icons {
+            margin-top: 20px;
+            font-size: 2.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards 1.8s;
+        }
+
+        @keyframes cakeDrop {
+            0% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+            60% { opacity: 1; }
+            80% { transform: translateY(20px) scale(1.1); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.4; }
+            to { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <div class="cake-box" onclick="blowCandle(this)">
+            <span class="flame">🔥</span>
+            🎂
+        </div>
+        
+        <div class="text-wrap">
+            <div class="sub-heading">Happy Birthday</div>
+            <h1>Farwa Darling</h1>
+            <div class="lovely-icons">
+                <span>🍻</span><span>🤝</span><span>😂</span><span>💋</span><span>💗</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function blowCandle(cake) {
+            const flame = cake.querySelector('.flame');
+            if (flame) {
+                flame.innerHTML = '💨'; 
+                setTimeout(() => {
+                    flame.style.opacity = '0'; 
+                    setTimeout(() => flame.remove(), 500);
+                }, 400);
+            }
+        }
+
+        function createRain() {
+            const container = document.body;
+            const items = ['💗', '✨', '💋', '🌸'];
+            
+            for (let i = 0; i < 40; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'decoration';
+                drop.innerHTML = items[Math.floor(Math.random() * items.length)];
+                
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.top = '-50px';
+                drop.style.fontSize = Math.random() * 15 + 15 + 'px';
+                drop.style.opacity = Math.random();
+                
+                const duration = Math.random() * 3 + 4 + 's';
+                const delay = Math.random() * 5 + 's';
+                
+                drop.style.animation = `fall ${duration} linear ${delay} infinite`;
+                
+                container.appendChild(drop);
+            }
+        }
+
+        createRain();
+    </script>
+</body>
+</html>
